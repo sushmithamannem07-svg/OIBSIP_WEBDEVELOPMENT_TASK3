@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Temperature Converter</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 380px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 18px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+            color: #fff;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .input-field {
+            margin-bottom: 20px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            margin-top: 8px;
+        }
+
+        .units {
+            margin: 20px 0;
+            padding-left: 5px;
+        }
+
+        .units label {
+            display: block;
+            margin-top: 10px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #001a63;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #002a9c;
+            transform: scale(1.03);
+        }
+
+        .result-box {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 18px;
+            margin-top: 25px;
+            border-radius: 12px;
+            color: #fff;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            min-height: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>🌡 Temperature Converter</h2>
+
+        <div class="input-field">
+            <label>Enter Temperature:</label>
+            <input type="number" id="temp" placeholder="e.g., 25">
+        </div>
+
+        <div class="units">
+            <label><input type="radio" name="unit" value="c" checked> Celsius (°C)</label>
+            <label><input type="radio" name="unit" value="f"> Fahrenheit (°F)</label>
+            <label><input type="radio" name="unit" value="k"> Kelvin (K)</label>
+        </div>
+
+        <button onclick="convert()">Convert</button>
+
+        <div class="result-box" id="output">Result will appear here</div>
+    </div>
+
+    <script>
+        function convert() {
+            let temp = document.getElementById("temp").value;
+            let unit = document.querySelector('input[name="unit"]:checked').value;
+            let out = document.getElementById("output");
+
+            if (temp === "") {
+                out.innerHTML = "⚠ Please enter a valid temperature!";
+                return;
+            }
+
+            temp = parseFloat(temp);
+            let result = "";
+
+            if (unit === "c") {
+                let f = (temp * 9/5) + 32;
+                let k = temp + 273.15;
+                result = `${temp}°C = <br>🔥 ${f.toFixed(2)}°F <br>❄ ${k.toFixed(2)}K`;
+            }
+            else if (unit === "f") {
+                let c = (temp - 32) * 5/9;
+                let k = c + 273.15;
+                result = `${temp}°F = <br>🔥 ${c.toFixed(2)}°C <br>❄ ${k.toFixed(2)}K`;
+            }
+            else if (unit === "k") {
+                let c = temp - 273.15;
+                let f = (c * 9/5) + 32;
+                result = `${temp}K = <br>🔥 ${c.toFixed(2)}°C <br>❄ ${f.toFixed(2)}°F`;
+            }
+
+            out.innerHTML = result;
+        }
+    </script>
+
+</body>
+</html>
